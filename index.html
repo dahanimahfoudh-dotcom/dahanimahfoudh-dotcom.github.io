@@ -1,120 +1,120 @@
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mauritania Smart Guide</title>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<title>Visit Mauritania V25</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Tajawal',sans-serif;background:#0a0a0a;color:#fff}
-.top-bar{background:#fff;color:#000;display:flex;justify-content:space-between;padding:8px 5%;font-size:13px;flex-wrap:wrap;gap:5px}
-.counter-bar{background:#000;border-bottom:1px solid #333;display:flex;justify-content:space-around;padding:12px 5%;text-align:center;flex-wrap:wrap;gap:10px}
-.counter-bar b{font-size:22px;display:block}
-header{background:linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.9)),url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1200');background-size:cover;background-position:center;min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 5%}
-header h1{font-size:clamp(32px,7vw,70px);font-weight:900;line-height:1.1;margin-bottom:15px}
-.lang-switcher{display:flex;gap:16px;margin:25px 0;justify-content:center;flex-wrap:wrap}
-.lang-btn{padding:18px 50px;border-radius:50px;font-size:24px;font-weight:900;cursor:pointer;border:3px solid #fff;transition:.2s;min-width:170px}
-.lang-btn-ar{background:#fff;color:#000}
-.lang-btn-en{background:transparent;color:#fff}
-.lang-btn:hover{transform:scale(1.05)}
-.nav{position:sticky;top:0;z-index:99;background:#000;border-bottom:1px solid #222;display:flex;gap:6px;overflow-x:auto;padding:10px 5%}
-.nav button{background:#111;color:#fff;border:1px solid #333;padding:10px 18px;border-radius:20px;font-weight:700;white-space:nowrap;cursor:pointer}
-.nav button.active{background:#fff;color:#000}
-.section{padding:40px 5%;display:none}.section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:18px}
-.card{background:#111;border:1px solid #222;border-radius:16px;padding:18px}
-footer{background:#fff;color:#000;text-align:center;padding:20px;font-weight:700;margin-top:30px}
-/* إصلاح اللغة */
-.lang-en{display:none !important}
-.lang-ar{display:block}
-body.en .lang-ar{display:none !important}
-body.en .lang-en{display:block !important}
-body.en{direction:ltr !important}
-body.en .lang-switcher{flex-direction:row-reverse}
-body.ar .lang-btn-ar{background:#fff;color:#000}
-body.ar .lang-btn-en{background:transparent;color:#fff}
-body.en .lang-btn-en{background:#fff;color:#000;box-shadow:0 0 20px rgba(255,255,255,.6)}
-body.en .lang-btn-ar{background:transparent;color:#fff}
+body{margin:0;background:#0a0a0a;color:white;font-family:sans-serif;text-align:center}
+.top{padding:10px;background:#111;position:sticky;top:0;z-index:99}
+.top button{background:#d4af37;border:0;padding:10px 15px;border-radius:10px;font-weight:bold;margin:3px}
+.clock{background:#00c853;color:#fff;font-size:42px;font-weight:900;padding:20px;border-radius:20px;margin:15px;box-shadow:0 0 20px #00c853}
+.times{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px}
+.times div{background:#161616;border:1px solid #00c853;border-radius:12px;padding:10px;min-width:110px}
+.box{background:#161616;border:1px solid #d4af37;border-radius:20px;padding:18px;margin:15px;text-align:right}
+.box h3{color:#d4af37}
+.btn{background:#d4af37;color:black;border:0;padding:14px;width:100%;border-radius:12px;font-size:17px;font-weight:bold;margin-top:8px}
+select{padding:10px;border-radius:10px;width:100%;margin-top:8px}
 </style>
 </head>
-<body class="ar">
-<div class="top-bar">
-<div><span class="lang-ar">🇲🇷 نواكشوط:</span><span class="lang-en">🇲🇷 Nouakchott:</span> <b id="time-mr">--:--</b> | 🌍 UTC: <b id="time-utc">--:--</b> | 🗽 NY: <b id="time-ny">--:--</b></div>
-<div style="font-weight:800"><span class="lang-ar">دليل موريتانيا الذكي</span><span class="lang-en">Mauritania Smart Guide</span></div>
+<body>
+
+<div class="top">
+<button onclick="setLang('ar')">العربية</button>
+<button onclick="setLang('fr')">Français</button>
+<button onclick="setLang('en')">English</button>
+<h2 style="color:#d4af37;margin:5px">🇲🇷 Visit Mauritania V25</h2>
 </div>
 
-<div class="counter-bar">
-<div><b>848</b><span class="lang-ar">زائر دخل</span><span class="lang-en">Visitors In</span></div>
-<div><b>623</b><span class="lang-ar">زائر خرج</span><span class="lang-en">Visitors Out</span></div>
-<div><b id="cnt-online">5</b><span> Online</span></div>
+<!-- الساعة الكبيرة الخضراء -->
+<div class="clock" id="mainClock">00:00:00</div>
+<div class="times">
+<div><b data-ar="نواكشوط" data-fr="Nouakchott" data-en="Nouakchott">نواكشوط</b><br><span id="t-nkc">--:--</span></div>
+<div><b data-ar="مكة" data-fr="La Mecque" data-en="Mecca">مكة</b><br><span id="t-mek">--:--</span></div>
+<div><b data-ar="باريس" data-fr="Paris" data-en="Paris">باريس</b><br><span id="t-par">--:--</span></div>
+<div><b data-ar="لندن" data-fr="Londres" data-en="London">لندن</b><br><span id="t-lon">--:--</span></div>
+<div><b data-ar="نيويورك" data-fr="New York" data-en="New York">نيويورك</b><br><span id="t-ny">--:--</span></div>
+<div><b data-ar="دبي" data-fr="Dubaï" data-en="Dubai">دبي</b><br><span id="t-dub">--:--</span></div>
 </div>
 
-<header>
-<h1 class="lang-ar">أهلا بيكم في<br>موريتانيا</h1>
-<h1 class="lang-en">Welcome to<br>Mauritania</h1>
-
-<div class="lang-switcher">
-<button class="lang-btn lang-btn-ar" onclick="setLang('ar')">🇲🇷 العربية</button>
-<button class="lang-btn lang-btn-en" onclick="setLang('en')">🇬🇧 English</button>
+<div class="box">
+<h3 data-ar="📍 موقعك و الشارع" data-fr="📍 Ta Position & Rue" data-en="📍 Your Location & Street">📍 موقعك و الشارع</h3>
+<p data-ar="اقمز و نوريك وين راك و الشارع تاعك" data-fr="Clique pour voir où tu es" data-en="Click to see where you are">اقمز و نوريك وين راك و الشارع تاعك</p>
+<button class="btn" onclick="getLoc()" data-ar="حدد موقعي الآن" data-fr="Localise-moi" data-en="Locate Me">حدد موقعي الآن</button>
+<p id="loc"></p>
 </div>
 
-<p class="lang-ar">دليلك الذكي - مطارات، فنادق، حمامات، تاكسي، وقود، ولايات</p>
-<p class="lang-en">Your Smart Guide - Airports, Hotels, Restrooms, Taxi, Fuel, Regions</p>
-</header>
-
-<div class="nav">
-<button class="active" onclick="showSec('airports',this)"><span class="lang-ar">✈️ مطارات</span><span class="lang-en">✈️ Airports</span></button>
-<button onclick="showSec('hotels',this)"><span class="lang-ar">🏨 فنادق</span><span class="lang-en">🏨 Hotels</span></button>
-<button onclick="showSec('wc',this)"><span class="lang-ar">🚻 حمامات</span><span class="lang-en">🚻 Restrooms</span></button>
-<button onclick="showSec('taxi',this)"><span class="lang-ar">🚕 تاكسي</span><span class="lang-en">🚕 Taxi</span></button>
-<button onclick="showSec('fuel',this)"><span class="lang-ar">⛽ وقود</span><span class="lang-en">⛽ Fuel</span></button>
-<button onclick="showSec('wilayas',this)"><span class="lang-ar">🗺️ ولايات</span><span class="lang-en">🗺️ Regions</span></button>
+<div class="box">
+<h3 data-ar="🏨 فنادق قريبة" data-fr="🏨 Hôtels Proches" data-en="🏨 Nearby Hotels">🏨 فنادق قريبة</h3>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=hotels+near+me')">Google Maps - Hotels</button>
 </div>
 
-<div id="airports" class="section active">
-<h2><span class="lang-ar">✈️ مطارات موريتانيا</span><span class="lang-en">✈️ Mauritania Airports</span></h2>
-<div class="grid"><div class="card"><b>NKC - Nouakchott</b><br><span class="lang-ar">مطار أم التونسي الدولي</span><span class="lang-en">Oumtounsy International</span></div><div class="card"><b>NDB - Nouadhibou</b></div><div class="card"><b>ATR - Atar</b></div><div class="card"><b>KFA - Kiffa</b></div></div>
+<div class="box">
+<h3 data-ar="🏫 مدارس و جامعات" data-fr="🏫 Écoles & Universités" data-en="🏫 Schools & Universities">🏫 مدارس و جامعات</h3>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=schools+near+me')">مدارس</button>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=universities+in+Nouakchott')">جامعات نواكشوط</button>
 </div>
 
-<div id="hotels" class="section">
-<h2><span class="lang-ar">🏨 فنادق</span><span class="lang-en">🏨 Hotels</span></h2>
-<div class="grid"><div class="card">Azalai Hotel 5★ - 18000 MRU</div><div class="card">Tergit Hotel 4★ - 8500 MRU</div></div>
+<div class="box">
+<h3 data-ar="✈️ مطارات" data-fr="✈️ Aéroports" data-en="✈️ Airports">✈️ مطارات</h3>
+<p>NKC - مطار نواكشوط أم التونسي<br>NDB - مطار نواذيبو<br>ATR - مطار أطار</p>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=airports+Mauritania')">شوف المطارات</button>
 </div>
 
-<div id="wc" class="section"><h2>🚻 Restrooms / حمامات</h2><div class="grid"><div class="card">Ibn Abbas Mosque - 0.3km Free</div></div></div>
-<div id="taxi" class="section"><h2>🚕 Taxi / تاكسي</h2><div class="grid"><div class="card"><span class="lang-ar">تاكسي صغير 200-500 MRU</span><span class="lang-en">Small Taxi 200-500 MRU</span></div></div></div>
-<div id="fuel" class="section"><h2>⛽ Fuel / وقود</h2><div class="grid"><div class="card">Star Fuel - 569.2 MRU</div></div></div>
-<div id="wilayas" class="section"><h2>🗺️ 15 Wilayas / ولايات</h2><div class="grid"><div class="card">Nouakchott / نواكشوط</div><div class="card">Adrar / آدرار</div><div class="card">Tagant / تكانت</div></div></div>
+<div class="box">
+<h3 data-ar="⛽ وقود قريب" data-fr="⛽ Carburant Proche" data-en="⛽ Nearby Fuel">⛽ وقود قريب</h3>
+<button class="btn" onclick="window.open('https://maps.google.com/?q=gas+station+near+me')">محطات وقود</button>
+</div>
 
-<footer>© 2026 Mauritania Smart Guide 🇲🇷</footer>
+<div class="box">
+<h3 data-ar="🗺️ ولايات موريتانيا 15" data-fr="🗺️ 15 Wilayas de Mauritanie" data-en="🗺️ 15 Wilayas of Mauritania">🗺️ ولايات موريتانيا 15</h3>
+<select onchange="window.open('https://maps.google.com/?q='+this.value)">
+<option>اختر ولاية / Choisis / Choose</option>
+<option value="Nouakchott">1 - نواكشوط</option>
+<option value="Nouadhibou">2 - داخلت نواذيبو</option>
+<option value="Atar">3 - آدرار - أطار</option>
+<option value="Chinguetti">4 - شنقيط</option>
+<option value="Kaedi">5 - كوركول - كيهيدي</option>
+<option value="Rosso Mauritania">6 - الترارزة - روصو</option>
+<option value="Kiffa">7 - العصابة - كيفة</option>
+<option value="Selibaby">8 - كيدي ماغا - سيليبابي</option>
+<option value="Aioun">9 - الحوض الغربي - العيون</option>
+<option value="Nema">10 - الحوض الشرقي - النعمة</option>
+<option value="Zouerate">11 - تيرس زمور - الزويرات</option>
+<option value="Akjoujt">12 - إينشيري - أكجوجت</option>
+<option value="Tidjikja">13 - تكانت - تجكجة</option>
+<option value="Boutilimit">14 - الترارزة - بوتلميت</option>
+<option value="Aleg">15 - لبراكنة - ألاك</option>
+</select>
+</div>
+
+<p style="color:#888;padding:20px">© 2026 Visit Mauritania V25 - By Mahfoudh</p>
 
 <script>
+function tick(){
+let now=new Date();
+document.getElementById('mainClock').innerText=now.toLocaleTimeString('ar-MA');
+let o=(tz)=>new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+document.getElementById('t-nkc').innerText=o('Africa/Nouakchott');
+document.getElementById('t-mek').innerText=o('Asia/Riyadh');
+document.getElementById('t-par').innerText=o('Europe/Paris');
+document.getElementById('t-lon').innerText=o('Europe/London');
+document.getElementById('t-ny').innerText=o('America/New_York');
+document.getElementById('t-dub').innerText=o('Asia/Dubai');
+}
+setInterval(tick,1000); tick();
+function getLoc(){
+navigator.geolocation.getCurrentPosition(p=>{
+let lat=p.coords.latitude, lon=p.coords.longitude;
+document.getElementById('loc').innerHTML='📍 GPS: '+lat+','+lon+'<br><a style="color:#00c853" href="https://maps.google.com/?q='+lat+','+lon+'" target="_blank">افتح الشارع تاعك في الخريطة</a>';
+});
+}
 function setLang(l){
-  document.body.className=l;
-  document.documentElement.lang=l;
-  document.documentElement.dir=l==='ar'?'rtl':'ltr';
-  localStorage.setItem('siteLang',l);
+document.querySelectorAll('[data-ar]').forEach(e=>{e.innerText=e.getAttribute('data-'+l)});
+document.documentElement.dir = l=='ar' ? 'rtl' : 'ltr';
 }
-function showSec(id,btn){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-}
-function updateClocks(){
-  const n=new Date();
-  const el1=document.getElementById('time-mr');
-  const el2=document.getElementById('time-utc');
-  const el3=document.getElementById('time-ny');
-  if(el1) el1.textContent=n.toLocaleTimeString('en-GB',{timeZone:'Africa/Nouakchott',hour12:false});
-  if(el2) el2.textContent=n.toLocaleTimeString('en-GB',{timeZone:'UTC',hour12:false});
-  if(el3) el3.textContent=n.toLocaleTimeString('en-GB',{timeZone:'America/New_York',hour12:false});
-}
-setInterval(updateClocks,1000);updateClocks();
-// حفظ اللغة
-const saved=localStorage.getItem('siteLang');
-if(saved) setLang(saved);
 </script>
 </body>
-</html>
+  </html>
+  
